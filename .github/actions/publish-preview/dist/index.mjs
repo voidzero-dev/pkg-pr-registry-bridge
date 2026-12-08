@@ -4,7 +4,7 @@ import { appendFileSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdi
 import { execFile } from "node:child_process";
 import { tmpdir } from "node:os";
 import { promisify } from "node:util";
-//#region node_modules/.pnpm/nanotar@0.3.0/node_modules/nanotar/dist/index.mjs
+// node_modules/.pnpm/nanotar@0.3.0/node_modules/nanotar/dist/index.mjs
 const tarItemTypeMap = {
 	"0": "file",
 	"1": "hardLink",
@@ -214,8 +214,7 @@ function _normalizeData(data) {
 	if (data instanceof ArrayBuffer) return new Uint8Array(data);
 	return data;
 }
-//#endregion
-//#region src/httpError.ts
+// src/httpError.ts
 /** An error carrying an HTTP status, mapped to a response by the router. */
 var HttpError = class extends Error {
 	status;
@@ -225,8 +224,7 @@ var HttpError = class extends Error {
 		this.status = status;
 	}
 };
-//#endregion
-//#region src/tarball/rewritePackageJson.ts
+// src/tarball/rewritePackageJson.ts
 /**
 * The manifest fields whose dependency specs are rewritten, and that the
 * publish action's batch validation checks. One home for this knowledge so
@@ -263,8 +261,7 @@ function rewritePackageJson(pkg, packageName, version, batch) {
 	for (const field of DEPENDENCY_FIELDS) if (next[field]) next[field] = rewriteDependencies(next[field], version, batch);
 	return next;
 }
-//#endregion
-//#region src/util/encoding.ts
+// src/util/encoding.ts
 /** Hex-encode an ArrayBuffer (lower-case, zero-padded). */
 function toHex(buffer) {
 	let out = "";
@@ -277,8 +274,7 @@ function toBase64(buffer) {
 	for (const byte of new Uint8Array(buffer)) binary += String.fromCharCode(byte);
 	return btoa(binary);
 }
-//#endregion
-//#region src/tarball/digests.ts
+// src/tarball/digests.ts
 /**
 * Compute npm dist integrity values from the generated tarball bytes. These are
 * computed from the bytes we actually serve (and store in R2), so they always
@@ -292,8 +288,7 @@ async function computeDigests(data) {
 		integrity: `sha512-${toBase64(sha512)}`
 	};
 }
-//#endregion
-//#region src/security/validateTarballPath.ts
+// src/security/validateTarballPath.ts
 /**
 * Normalize a tar entry name to the single spelling every check agrees on:
 * backslashes converted, a leading `./` stripped, repeated slashes collapsed,
@@ -339,8 +334,7 @@ function isUnderPackageRoot(rawName) {
 function isPackageManifest(rawName) {
 	return normalizeEntryName(rawName) === "package/package.json";
 }
-//#endregion
-//#region src/tarball/buildPreviewTarball.ts
+// src/tarball/buildPreviewTarball.ts
 /** Two 512-byte blocks: the size of a tar end-of-archive marker. */
 const TAR_MARKER_BYTES = 1024;
 /**
@@ -498,8 +492,7 @@ async function buildPreviewTarball(gzippedTarball, packageName, version, batch) 
 		integrity
 	};
 }
-//#endregion
-//#region src/tarball/validateArchive.ts
+// src/tarball/validateArchive.ts
 /**
 * Canonical archive policy for tarballs the bridge did not produce
 * (RFC 0002 SR-6).
@@ -697,14 +690,12 @@ async function validateArchive(gzippedTarball, policy = DEFAULT_ARCHIVE_POLICY) 
 	assertCanonicalEntries(files, policy);
 	return files;
 }
-//#endregion
-//#region src/preview/parsePreviewVersion.ts
+// src/preview/parsePreviewVersion.ts
 /** Build the synthetic version for a commit sha (the inverse of the parse). */
 function commitVersion(sha) {
 	return `0.0.0-commit.${sha}`;
 }
-//#endregion
-//#region src/preview/parseConfiguredPreviewRefs.ts
+// src/preview/parseConfiguredPreviewRefs.ts
 /**
 * Parses preview refs (registered at runtime in the R2 refs index) that should
 * be injected into packuments.
@@ -737,8 +728,7 @@ function parseConfiguredPreviewRefs(input) {
 		return ref;
 	});
 }
-//#endregion
-//#region src/preview/packages.ts
+// src/preview/packages.ts
 /**
 * Strict allowlist of packages that may receive synthetic preview versions.
 * Everything else is proxied to npm unchanged. The bridge must never become a
@@ -762,8 +752,7 @@ function isWorkspacePackage(name, env) {
 	} else if (name === pattern) return true;
 	return false;
 }
-//#endregion
-//#region .github/actions/publish-preview/src/localPack.ts
+// .github/actions/publish-preview/src/localPack.ts
 /**
 * Local packing for the publish action: expand the `packages` input into
 * concrete directories and pack each with `pnpm pack`. pnpm (not npm) because
@@ -855,8 +844,7 @@ async function packDirectory(dir) {
 		});
 	}
 }
-//#endregion
-//#region .github/actions/publish-preview/src/artifact.ts
+// .github/actions/publish-preview/src/artifact.ts
 /**
 * The artifact contract between the two publish legs (RFC 0002 section 7).
 *
@@ -881,7 +869,7 @@ const MANIFEST_NAME = "manifest.json";
 * multi-gigabyte `pkg-0.tgz` would exhaust the runner before that check runs.
 * The largest real package is ~23MB.
 */
-const MAX_COMPRESSED_BYTES = 134217728;
+const MAX_COMPRESSED_BYTES = 0x8000000;
 /** The generated name for the nth packed tarball. */
 function tarballFileName(index) {
 	return `pkg-${index}.tgz`;
@@ -935,7 +923,7 @@ function readArtifactTarballs(dir) {
 		if (!stat.isFile()) throw new Error(`unexpected non-file entry in input-dir: ${entry}`);
 		const match = entry.match(/^pkg-(\d+)\.tgz$/);
 		if (!match) throw new Error(`unexpected file in input-dir: ${entry}`);
-		if (stat.size > 134217728) throw new Error(`${entry} is ${stat.size} bytes compressed, over the ${MAX_COMPRESSED_BYTES} byte limit`);
+		if (stat.size > 0x8000000) throw new Error(`${entry} is ${stat.size} bytes compressed, over the ${MAX_COMPRESSED_BYTES} byte limit`);
 		tarballs.push({
 			index: Number(match[1]),
 			path: full
@@ -948,8 +936,7 @@ function readArtifactTarballs(dir) {
 function readTarball(path) {
 	return new Uint8Array(readFileSync(path));
 }
-//#endregion
-//#region .github/actions/publish-preview/src/oidcToken.ts
+// .github/actions/publish-preview/src/oidcToken.ts
 /**
 * Mint GitHub Actions OIDC tokens for the bridge (RFC 0002).
 *
@@ -1011,8 +998,7 @@ async function mintOidcToken(audience) {
 	if (typeof body.value !== "string" || !body.value) throw new Error("OIDC token response had no value");
 	return body.value;
 }
-//#endregion
-//#region .github/actions/publish-preview/src/index.ts
+// .github/actions/publish-preview/src/index.ts
 /**
 * GitHub Action: pack a commit's locally built packages and publish them to
 * the registry bridge.
@@ -1294,5 +1280,4 @@ main().catch((err) => {
 	console.error(`::error::publish-preview: ${err.message ?? err}`);
 	process.exitCode = 1;
 });
-//#endregion
 export {};

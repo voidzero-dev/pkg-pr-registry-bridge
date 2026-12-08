@@ -1,17 +1,24 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "github>Boshen/renovate"],
+  "extends": ["config:recommended", "github>Boshen/renovate", "group:vitePlus"],
   "description": [
-    "The shared preset sets a 3-day minimumReleaseAge for npm and GitHub Actions updates, clearing pnpm 11's 1-day supply-chain cooldown on `pnpm install --frozen-lockfile` (a too-new lockfile entry fails CI with ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION). internalChecksFilter=strict holds such an update until it ages in, instead of opening a red PR. The local vite+ group updates vite-plus, @voidzero-dev/vite-plus-*, and vitest immediately; pnpm-workspace.yaml excludes those packages from the cooldown so their bumps install."
+    "The shared preset sets a 3-day minimumReleaseAge for npm and GitHub Actions updates, clearing pnpm 11's 1-day supply-chain cooldown on `pnpm install --frozen-lockfile` (a too-new lockfile entry fails CI with ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION). internalChecksFilter=strict holds such an update until it ages in, instead of opening a red PR. The local vite+ group updates vite-plus, @voidzero-dev/vite-plus-*, and vitest immediately; pnpm-workspace.yaml excludes those packages from the cooldown so their bumps install.",
+    "The shared preset also sets updatePinnedDependencies=false, which skips every dependency pinned to an exact version (Renovate marks them 'is-pinned' and leaves them off the Dependency Dashboard). This repo pins on purpose: the pnpm catalog, devEngines, and digest-pinned GitHub Actions all use exact versions, so updatePinnedDependencies=true restores their updates."
   ],
   "internalChecksFilter": "strict",
+  "updatePinnedDependencies": true,
   "packageRules": [
     {
-      "description": "Group Vite+, its package aliases, and Vitest into a single PR so a Vite+ upgrade cannot omit its required Vitest version. minimumReleaseAge and schedule keep every package on the same immediate-update policy; the preset's generic npm rule would otherwise hold the aliases and Vitest behind a 3-day age gate and a Monday schedule.",
+      "description": [
+        "Group Vite+, its package aliases, and Vitest into a single PR so a Vite+ upgrade cannot omit its required Vitest version. The `group:vitePlus` preset (added by `vp migrate`) groups the same packages; this rule runs after it, so its name, slug, and schedule win. minimumReleaseAge and schedule keep every package on the same immediate-update policy; the preset's generic npm rule would otherwise hold the aliases and Vitest behind a 3-day age gate and a Monday schedule.",
+        "A rule that sets groupName without groupSlug replaces the preset's slug, which would name the branch `renovate/vite+`; Cloudflare Workers Builds rejects that as a preview name, so groupSlug keeps the preset's `renovate/vite-plus`. separateMajorMinor=false keeps a core major (the `vite` alias follows Vite's version, e.g. 8.x to 9.x) in the same PR as the vite-plus minor that requires it, instead of pairing that vite-plus with the newest core of the old major."
+      ],
       "groupName": "vite+",
+      "groupSlug": "vite-plus",
       "matchPackageNames": ["vite-plus", "@voidzero-dev/vite-plus-*", "vitest"],
       "minimumReleaseAge": "0 days",
-      "schedule": ["at any time"]
+      "schedule": ["at any time"],
+      "separateMajorMinor": false
     },
     {
       "description": [

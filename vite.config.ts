@@ -12,8 +12,12 @@ export default defineConfig({
   fmt: {
     singleQuote: true,
     semi: false,
+    // The committed action bundle is generated output that CI compares
+    // byte-for-byte; `vp staged` passes it by path, bypassing .gitignore.
+    ignorePatterns: ['.github/actions/publish-preview/dist/**'],
   },
   lint: {
+    ignorePatterns: ['.github/actions/publish-preview/dist/**'],
     jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
     rules: { 'vite-plus/prefer-vite-plus-imports': 'error' },
     options: { typeAware: true, typeCheck: true },
