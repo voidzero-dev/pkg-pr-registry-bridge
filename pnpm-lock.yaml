@@ -2800,8 +2800,8 @@ packages:
     resolution: {integrity: sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow==}
     engines: {node: '>=14.19.0'}
 
-  postal-mime@4.0.5:
-    resolution: {integrity: sha512-fWu1Cmo2ef6LCwgHU1fVrqo55eyFP31F7hH0j/wMWkQYYdh+H8zz3nBf3EYRQelkmTfDrbDfTvPUQEBT8DS/jw==}
+  postal-mime@4.2.1:
+    resolution: {integrity: sha512-uFQnu6TPJe5IGzj3ZIjzAYCk7qnVYM3KFvo0JpRFftJKtxJcUSMgTaWsIXDakTKfN71fUULhjNNVbNonim5f0Q==}
     engines: {node: '>=20'}
 
   postcss@8.5.34:
@@ -4851,7 +4851,7 @@ snapshots:
 
   pngjs@7.0.0: {}
 
-  postal-mime@4.0.5: {}
+  postal-mime@4.2.1: {}
 
   postcss@8.5.34:
     dependencies:
@@ -5160,7 +5160,7 @@ snapshots:
       minimatch: 10.2.6
       mysql2: 3.24.6(@types/node@24.13.3)
       pg: 8.23.1
-      postal-mime: 4.0.5
+      postal-mime: 4.2.1
       proper-lockfile: 4.1.2
       terminal-link: 5.0.0
       vite: '@voidzero-dev/vite-plus-core@8.4.2000(@types/node@24.13.3)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.13)(typescript@7.0.2)(yaml@2.9.1)'
