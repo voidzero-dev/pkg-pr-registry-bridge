@@ -20,7 +20,7 @@ minimumReleaseAgeExclude:
   - wrangler
 catalog:
   '@cloudflare/vitest-plugin': ^1.4.0
-  '@cloudflare/workers-types': 5.20261211.1
+  '@cloudflare/workers-types': 5.20261216.1
   '@types/node': ^24.13.2
   hono: ^5.0.0
   nanotar: ^0.3.0
@@ -28,7 +28,7 @@ catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4000
   vite-plus: 1.11.0
   vitest: 5.1.2
-  void: 1.15.0
+  void: 1.18.0
 overrides:
   vite@*: 'catalog:'
   vitest@*: 'catalog:'
