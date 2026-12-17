@@ -28,7 +28,7 @@ jobs:
     steps:
       # A GitHub App token so the follow-up push re-triggers the PR's required
       # checks; a push with the default GITHUB_TOKEN does not (loop prevention).
-      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app-token
         with:
           client-id: ${{ secrets.APP_ID }}
@@ -43,7 +43,7 @@ jobs:
       # setup-vp installs vp (version resolved from the pnpm catalog), the
       # Node.js and pnpm pinned in devEngines, and the project dependencies,
       # with lockfile-keyed caching.
-      - uses: voidzero-dev/setup-vp@3754dd7dbdb32bd8f6d28b6043de13ad3a75f21f # v1.21.1
+      - uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
         with:
           cache: true
 
