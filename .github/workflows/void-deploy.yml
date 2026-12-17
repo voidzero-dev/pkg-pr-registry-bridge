@@ -23,6 +23,7 @@ env:
 
 jobs:
   deploy:
+    if: github.event.repository.fork == false
     runs-on: ubuntu-latest
     steps:
       # Actions are pinned to a full commit SHA (org policy); kept in sync with ci.yml.

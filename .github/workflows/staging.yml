@@ -16,7 +16,9 @@ jobs:
   staging:
     runs-on: ubuntu-latest
     # Fork PRs can't read VOID_TOKEN; they still get ci.yml (check + test).
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event.repository.fork == false &&
+      github.event.pull_request.head.repo.full_name == github.repository
     steps:
       # Actions are pinned to a full commit SHA (org policy); kept in sync with ci.yml.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
