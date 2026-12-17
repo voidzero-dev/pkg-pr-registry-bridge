@@ -3,6 +3,7 @@ dist/
 # Void-generated artifacts (types, local dev state).
 .void/
 .void-wrangler.jsonc
+.cloudflare/output/
 # Local environment values, including secrets (ADMIN_TOKEN, etc.).
 .env
 .env.local
