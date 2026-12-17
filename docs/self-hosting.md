@@ -303,7 +303,8 @@ your origin and pin `0.0.0-commit.<sha>`).
 
 ## Automated deploys (GitHub OIDC + staging)
 
-Both deployment jobs skip forks by default. To deploy from your fork, update the project slugs and remove the `github.event.repository.fork == false` check from both workflows. Keep the same-repository PR check in `staging.yml`.
+The committed workflows give a two-stage pipeline you can adopt as-is after
+renaming the slugs:
 
 - **`.github/workflows/staging.yml`** (every non-fork PR): deploys the PR to the
   staging project and runs the smoke test against the real runtime. Make its
