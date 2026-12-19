@@ -43,7 +43,7 @@ jobs:
       # setup-vp installs vp (version resolved from the pnpm catalog), the
       # Node.js and pnpm pinned in devEngines, and the project dependencies,
       # with lockfile-keyed caching.
-      - uses: voidzero-dev/setup-vp@3496cbd4e491436c9ab28d631857a07692cf5a74 # v1.23.0
+      - uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
         with:
           cache: true
 
