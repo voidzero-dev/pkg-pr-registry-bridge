@@ -25,8 +25,8 @@ catalog:
   hono: ^5.0.0
   nanotar: ^0.3.0
   typescript: ^7.0.0
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
-  vite-plus: 1.11.1
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  vite-plus: 1.12.0
   vitest: 5.1.2
   void: 1.18.0
 overrides:
